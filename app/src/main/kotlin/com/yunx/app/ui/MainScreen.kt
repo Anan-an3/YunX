@@ -1321,6 +1321,7 @@ fun MainScreen(
                                     guangyaCloudViewModel,
                                     bookmarkViewModel = bookmarkViewModel,
                                     onOpenBookmarks = { showBookmarks = true },
+                                    onOpenHistory = { showHistory = true },
                                     // 深链接 / 分享进来的链接，或从历史页选中的链接：填入解析页并自动解析
                                     incomingLink = pendingHistoryLink ?: incomingLink,
                                     incomingPwd = pendingHistoryPwd,

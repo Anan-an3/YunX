@@ -56,9 +56,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.AddToHomeScreen
 import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -159,6 +161,7 @@ fun ResolveScreen(
     bookmarkViewModel: BookmarkViewModel,
     /** 打开「收藏网盘链接」页（主页快捷方式区块的「管理」入口） */
     onOpenBookmarks: () -> Unit,
+    onOpenHistory: () -> Unit,
     /** 深链接 / 外部分享进来的待解析文本（分享链接、中文口令、带链接的文案都行）；null = 没有 */
     incomingLink: String? = null,
     /** 从解析历史重新打开时保存的提取码（外部分享入口没有时保持 null）。 */
@@ -431,6 +434,7 @@ fun ResolveScreen(
                             viewModel.startVideoResolve(bookmark.link, bookmark.pwd)
                         }
                     },
+                    onOpenHistory = onOpenHistory,
                     onOpenBookmarks = onOpenBookmarks,
                     onRemoveShortcut = { bookmark ->
                         bookmarkViewModel.setHomePinned(bookmark.id, false)
@@ -545,6 +549,7 @@ private fun ResolveInputContent(
     onOpenShortcut: (BookmarkEntity) -> Unit,
     /** 打开收藏页管理快捷方式 */
     onOpenBookmarks: () -> Unit,
+    onOpenHistory: () -> Unit,
     /** 长按快捷方式确认后从主页移除 */
     onRemoveShortcut: (BookmarkEntity) -> Unit
 ) {
@@ -645,6 +650,12 @@ private fun ResolveInputContent(
                     )
                 }
             }
+        }
+
+        OutlinedButton(onClick = onOpenHistory, modifier = Modifier.fillMaxWidth()) {
+            Icon(Icons.Outlined.History, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.rs_history_title))
         }
 
         // 主页快捷方式：收藏页「添加到主页」的链接在这里以网格呈现，点击直接解析
